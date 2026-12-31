@@ -12,6 +12,7 @@ export default function App() {
   const [filter, setFilter] = useState("All");
   const [openId, setOpenId] = useState<number | null>(null);
   const [saved, setSaved] = useState<Set<number>>(new Set());
+  const [later, setLater] = useState<SignalItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [leaving, setLeaving] = useState<number | null>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
@@ -40,6 +41,21 @@ export default function App() {
     }, 260);
   }, []);
 
+  const deferItem = useCallback((it: SignalItem) => {
+    setLeaving(it.id);
+    window.setTimeout(() => {
+      setItems((prev) => prev.filter((x) => x.id !== it.id));
+      setLater((prev) => [...prev, it]);
+      setLeaving(null);
+      setOpenId((cur) => (cur === it.id ? null : cur));
+    }, 260);
+  }, []);
+
+  const bringBack = (it: SignalItem) => {
+    setLater((prev) => prev.filter((x) => x.id !== it.id));
+    setItems((prev) => [...prev, it]);
+  };
+
   const reset = useCallback(() => {
     setItems(SIGNAL);
     setActive(0);
@@ -48,6 +64,7 @@ export default function App() {
     setFilter("All");
     setOpenId(null);
     setSaved(new Set());
+    setLater([]);
   }, []);
 
   const toggleSave = (id: number) =>
@@ -188,14 +205,14 @@ export default function App() {
               </>
             ) : view === "components" ? (
               <ComponentsView />
-            ) : items.length === 0 ? (
+            ) : items.length === 0 && later.length === 0 ? (
               <EmptyState
                 title="That is everything."
                 action={<Button onClick={reset}>Run it again</Button>}
               >
                 Four things needed you. Forty-four did not. Go make matcha :)
               </EmptyState>
-            ) : visible.length === 0 ? (
+            ) : visible.length === 0 && items.length > 0 ? (
               <EmptyState
                 title="Nothing matches that."
                 action={
@@ -292,7 +309,7 @@ export default function App() {
                         <Button
                           onClick={(e) => {
                             e.stopPropagation();
-                            clearItem(it.id);
+                            deferItem(it);
                           }}
                         >
                           Later today
@@ -310,13 +327,53 @@ export default function App() {
                   ))}
                 </div>
 
+                {later.length > 0 && (
+                  <div className="noise">
+                    <div className="section-label">
+                      <h2>Later today</h2>
+                      <span>{later.length} waiting</span>
+                    </div>
+                    {later.map((it) => (
+                      <details key={it.id}>
+                        <summary>
+                          <span>
+                            <b>{it.title}</b>
+                          </span>
+                          <span>{it.time}</span>
+                        </summary>
+                        <p>
+                          {it.body}{" "}
+                          <button className="chip" onClick={() => bringBack(it)}>
+                            Bring back
+                          </button>
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                )}
+
                 {saved.size > 0 && (
-                  <p className="saved">
-                    Saved for later:{" "}
-                    {[...saved]
-                      .map((id) => SIGNAL.find((x) => x.id === id)?.title)
-                      .join(" · ")}
-                  </p>
+                  <div className="noise">
+                    <div className="section-label">
+                      <h2>Saved</h2>
+                      <span>{saved.size} kept</span>
+                    </div>
+                    {[...saved].map((id) => {
+                      const it = SIGNAL.find((x) => x.id === id);
+                      if (!it) return null;
+                      return (
+                        <details key={id}>
+                          <summary>
+                            <span>
+                              <b>{it.title}</b>
+                            </span>
+                            <span>{it.source}</span>
+                          </summary>
+                          <p>{it.detail}</p>
+                        </details>
+                      );
+                    })}
+                  </div>
                 )}
 
                 <div className="noise">
