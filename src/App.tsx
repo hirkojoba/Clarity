@@ -13,6 +13,7 @@ export default function App() {
   const [openId, setOpenId] = useState<number | null>(null);
   const [saved, setSaved] = useState<Set<number>>(new Set());
   const [later, setLater] = useState<SignalItem[]>([]);
+  const [done, setDone] = useState<SignalItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [leaving, setLeaving] = useState<number | null>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
@@ -34,7 +35,11 @@ export default function App() {
   const clearItem = useCallback((id: number) => {
     setLeaving(id);
     window.setTimeout(() => {
-      setItems((prev) => prev.filter((x) => x.id !== id));
+      setItems((prev) => {
+        const it = prev.find((x) => x.id === id);
+        if (it) setDone((d) => [...d, it]);
+        return prev.filter((x) => x.id !== id);
+      });
       setLeaving(null);
       setOpenId((cur) => (cur === id ? null : cur));
       setActive((a) => Math.max(a - 1, 0));
@@ -65,6 +70,7 @@ export default function App() {
     setOpenId(null);
     setSaved(new Set());
     setLater([]);
+    setDone([]);
   }, []);
 
   const toggleSave = (id: number) =>
@@ -205,7 +211,7 @@ export default function App() {
               </>
             ) : view === "components" ? (
               <ComponentsView />
-            ) : items.length === 0 && later.length === 0 ? (
+            ) : items.length === 0 && later.length === 0 && done.length === 0 ? (
               <EmptyState
                 title="That is everything."
                 action={<Button onClick={reset}>Run it again</Button>}
@@ -326,6 +332,26 @@ export default function App() {
                     </article>
                   ))}
                 </div>
+
+                {done.length > 0 && (
+                  <div className="noise">
+                    <div className="section-label">
+                      <h2>Done</h2>
+                      <span>{done.length} handled by you</span>
+                    </div>
+                    {done.map((it) => (
+                      <details key={it.id}>
+                        <summary>
+                          <span>
+                            <b>{it.title}</b>
+                          </span>
+                          <span>{it.time}</span>
+                        </summary>
+                        <p>{it.body}</p>
+                      </details>
+                    ))}
+                  </div>
+                )}
 
                 {later.length > 0 && (
                   <div className="noise">
