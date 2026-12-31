@@ -34,7 +34,7 @@ and lets you flip back to the raw stream to feel the difference.
 
 ## Running it
 
-Open `index.html` in a browser. No build step, no dependencies.
+Built with React, TypeScript, and Vite. Run `npm install`, then `npm run dev`. `npm run build` produces the static site GitHub Pages serves.
 
 ## About me
 
