@@ -56,6 +56,15 @@ export default function App() {
     }, 260);
   }, []);
 
+  const dismissItem = (id: number) => {
+    setLeaving(id);
+    window.setTimeout(() => {
+      setItems((prev) => prev.filter((x) => x.id !== id));
+      setLeaving(null);
+      setOpenId((cur) => (cur === id ? null : cur));
+    }, 260);
+  };
+
   const bringBack = (it: SignalItem) => {
     setLater((prev) => prev.filter((x) => x.id !== it.id));
     setItems((prev) => [...prev, it]);
@@ -352,6 +361,15 @@ export default function App() {
                         >
                           {saved.has(it.id) ? "Saved" : "Save"}
                         </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            dismissItem(it.id);
+                          }}
+                        >
+                          Dismiss
+                        </Button>
                       </div>
                     </article>
                   ))}
@@ -371,7 +389,17 @@ export default function App() {
                           </span>
                           <span>{it.time}</span>
                         </summary>
-                        <p>{it.body}</p>
+                        <p>
+                          {it.body}{" "}
+                          <button
+                            className="chip"
+                            onClick={() =>
+                              setDone((prev) => prev.filter((x) => x.id !== it.id))
+                            }
+                          >
+                            Dismiss
+                          </button>
+                        </p>
                       </details>
                     ))}
                   </details>
@@ -395,6 +423,23 @@ export default function App() {
                           {it.body}{" "}
                           <button className="chip" onClick={() => bringBack(it)}>
                             Bring back
+                          </button>{" "}
+                          <button
+                            className="chip"
+                            onClick={() => {
+                              setLater((prev) => prev.filter((x) => x.id !== it.id));
+                              setDone((prev) => [...prev, it]);
+                            }}
+                          >
+                            Done
+                          </button>{" "}
+                          <button
+                            className="chip"
+                            onClick={() =>
+                              setLater((prev) => prev.filter((x) => x.id !== it.id))
+                            }
+                          >
+                            Dismiss
                           </button>
                         </p>
                       </details>
@@ -419,7 +464,34 @@ export default function App() {
                             </span>
                             <span>{it.source}</span>
                           </summary>
-                          <p>{it.detail}</p>
+                          <p>
+                            {it.detail}{" "}
+                            <button
+                              className="chip"
+                              onClick={() => {
+                                setSaved((prev) => {
+                                  const next = new Set(prev);
+                                  next.delete(it.id);
+                                  return next;
+                                });
+                                setDone((prev) => [...prev, it]);
+                              }}
+                            >
+                              Done
+                            </button>{" "}
+                            <button
+                              className="chip"
+                              onClick={() =>
+                                setSaved((prev) => {
+                                  const next = new Set(prev);
+                                  next.delete(it.id);
+                                  return next;
+                                })
+                              }
+                            >
+                              Dismiss
+                            </button>
+                          </p>
                         </details>
                       );
                     })}
