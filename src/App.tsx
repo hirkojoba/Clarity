@@ -221,7 +221,7 @@ export default function App() {
               </>
             ) : view === "components" ? (
               <ComponentsView />
-            ) : items.length === 0 && later.length === 0 && done.length === 0 && saved.size === 0 ? (
+            ) : items.length === 0 && done.length === 0 && later.length === 0 && saved.size === 0 ? (
               <EmptyState
                 title="That is everything."
                 action={<Button onClick={reset}>Run it again</Button>}
@@ -247,6 +247,14 @@ export default function App() {
               </EmptyState>
             ) : (
               <>
+                {items.length === 0 && (
+                  <EmptyState
+                    title="That is everything."
+                    action={<Button onClick={reset}>Run it again</Button>}
+                  >
+                    Four things needed you. Forty-four did not. Go make matcha :)
+                  </EmptyState>
+                )}
                 <div className="section-label">
                   <h2>Needs you</h2>
                   <span>{visible.length} of 48</span>
@@ -344,11 +352,11 @@ export default function App() {
                 </div>
 
                 {done.length > 0 && (
-                  <div className="noise">
-                    <div className="section-label">
+                  <details className="noise">
+                    <summary className="section-label" style={{ cursor: "pointer" }}>
                       <h2>Done</h2>
                       <span>{done.length} handled by you</span>
-                    </div>
+                    </summary>
                     {done.map((it) => (
                       <details key={it.id}>
                         <summary>
@@ -360,15 +368,15 @@ export default function App() {
                         <p>{it.body}</p>
                       </details>
                     ))}
-                  </div>
+                  </details>
                 )}
 
                 {later.length > 0 && (
-                  <div className="noise">
-                    <div className="section-label">
+                  <details className="noise">
+                    <summary className="section-label" style={{ cursor: "pointer" }}>
                       <h2>Later today</h2>
                       <span>{later.length} waiting</span>
-                    </div>
+                    </summary>
                     {later.map((it) => (
                       <details key={it.id}>
                         <summary>
@@ -385,15 +393,15 @@ export default function App() {
                         </p>
                       </details>
                     ))}
-                  </div>
+                  </details>
                 )}
 
                 {saved.size > 0 && (
-                  <div className="noise">
-                    <div className="section-label">
+                  <details className="noise">
+                    <summary className="section-label" style={{ cursor: "pointer" }}>
                       <h2>Saved</h2>
                       <span>{saved.size} kept</span>
-                    </div>
+                    </summary>
                     {[...saved].map((id) => {
                       const it = SIGNAL.find((x) => x.id === id);
                       if (!it) return null;
@@ -409,7 +417,7 @@ export default function App() {
                         </details>
                       );
                     })}
-                  </div>
+                  </details>
                 )}
 
                 <div className="noise">
