@@ -73,4 +73,34 @@ export const RAW: Array<[string, string]> = [
   ["…and 27 more like the rest", "—"],
 ];
 
+export const RAW_REST: Array<[string, string]> = [
+  ["Newsletter: founder lessons, issue 41", "09:11"],
+  ["Job alert: staff level, 8+ years", "09:14"],
+  ["Build passed on main", "09:18"],
+  ["Digest: funding announcements", "09:21"],
+  ["FYI thread: holiday schedule", "09:25"],
+  ["Job alert: on-site, another province", "09:29"],
+  ["Receipt for your domain renewal", "09:33"],
+  ["Newsletter: productivity systems", "09:37"],
+  ["Sync completed", "09:41"],
+  ["Job alert: wrong stack entirely", "09:45"],
+  ["Digest: design tools roundup", "09:49"],
+  ["Calendar: focus block ended", "09:52"],
+  ["Job alert: contract, no rate listed", "09:56"],
+  ["Newsletter: growth tactics, part 10", "10:00"],
+  ["FYI thread: all-hands notes", "10:04"],
+  ["Job alert: hybrid, three time zones away", "10:08"],
+  ["Build passed on main", "10:12"],
+  ["Digest: yesterday in tech, again", "10:16"],
+  ["Job alert: 5+ years required", "10:20"],
+  ["Newsletter: 12 more links", "10:24"],
+  ["Sync completed", "10:28"],
+  ["FYI thread: office snacks, update", "10:32"],
+  ["Job alert: senior role, another country", "10:36"],
+  ["Digest: product launches, weekly", "10:40"],
+  ["Newsletter: founder lessons, issue 42", "10:44"],
+  ["Job alert: wrong level entirely", "10:48"],
+  ["Build passed on main", "10:52"],
+];
+
 export const FILTERS = ["All", "Email", "Calendar", "GitHub", "Job alerts"];

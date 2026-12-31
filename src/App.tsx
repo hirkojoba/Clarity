@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FILTERS, NOISE, RAW, SIGNAL, type SignalItem } from "./data";
+import { FILTERS, NOISE, RAW, RAW_REST, SIGNAL, type SignalItem } from "./data";
 import { Button, Chip, EmptyState, SkeletonCard, Tag, Toast } from "./components/ui";
 
 type View = "signal" | "raw" | "components";
@@ -16,6 +16,7 @@ export default function App() {
   const [done, setDone] = useState<SignalItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [leaving, setLeaving] = useState<number | null>(null);
+  const [showRest, setShowRest] = useState(false);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
 
   const visible = useMemo(
@@ -219,12 +220,29 @@ export default function App() {
                   <span>48 items</span>
                 </div>
                 <div className="raw">
-                  {RAW.map(([title, time]) => (
+                  {RAW.slice(0, -1).map(([title, time]) => (
                     <div key={title}>
                       <span>{title}</span>
                       <small>{time}</small>
                     </div>
                   ))}
+                  {showRest &&
+                    RAW_REST.map(([title, time]) => (
+                      <div key={title}>
+                        <span>{title}</span>
+                        <small>{time}</small>
+                      </div>
+                    ))}
+                  <button
+                    className="raw-more"
+                    onClick={() => setShowRest((v) => !v)}
+                    aria-expanded={showRest}
+                  >
+                    <span>
+                      {showRest ? "Show less" : "…and 27 more like the rest"}
+                    </span>
+                    <small>{showRest ? "48 shown" : "show all 48"}</small>
+                  </button>
                 </div>
                 <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 18 }}>
                   This is the honest version of most inboxes: complete, chronological,

@@ -100,3 +100,7 @@
 .row-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 2px;border-top:1px solid var(--line);font-size:15px}
 .row-item small{color:var(--faint);margin-left:6px}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+.raw-more{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:none;border-top:1px solid var(--line);padding:11px 2px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;text-align:left}
+.raw-more:hover{color:var(--ink)}
+.raw-more small{color:var(--faint)}
