@@ -13,10 +13,11 @@ and lets you flip back to the raw stream to feel the difference.
 - Raw stream view: everything in arrival order, honestly exhausting
 - Detail panel: click any item for its full context
 - Search and source filters, with a calm empty state when nothing matches
-- Save for later, done, and later-today actions
+- Done, Later today, Save, and Dismiss actions, with collapsed Done, Later today, and
+  Saved sections below so the day leaves a record without crowding the screen
 - Components view: the small reusable system underneath (buttons, status tags, search and
   filters, loading skeletons, empty state, feedback toast), all of it live in the demo
-- Keyboard: j and k to move, e to clear, r to flip raw and signal
+- Keyboard: j and k to move, d done, l later, s save, x dismiss, r raw and signal
 - Loading skeletons you can replay, reduced-motion respected, responsive down to a phone
 
 ## Design decisions

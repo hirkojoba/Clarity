@@ -300,9 +300,9 @@ export default function App() {
                       <Button variant="primary" onClick={() => clearItem(open.id)}>
                         Done
                       </Button>
-                      <Button onClick={() => toggleSave(open.id)}>
-                        {saved.has(open.id) ? "Saved" : "Save for later"}
-                      </Button>
+                      <Button onClick={() => deferItem(open)}>Later today</Button>
+                      <Button onClick={() => toggleSave(open.id)}>Save</Button>
+                      <Button onClick={() => dismissItem(open.id)}>Dismiss</Button>
                       <Button onClick={() => setOpenId(null)}>Close</Button>
                     </div>
                   </div>
