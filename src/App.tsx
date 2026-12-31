@@ -99,7 +99,7 @@ export default function App() {
         <p className="byline">
           Built by <strong>Hirko Joba</strong>
           <br />
-          React · TypeScript · care for the last 5%
+          React · TypeScript
         </p>
       </header>
 
@@ -344,7 +344,7 @@ export default function App() {
 
       <footer>
         <span>
-          Why this exists: dense streams should feel fast, clear, and quiet — spacing,
+          Why this exists: dense streams should feel fast, clear, and quiet. Spacing,
           motion, loading states, and honest empty states included.
         </span>
         <span>
