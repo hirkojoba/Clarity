@@ -73,13 +73,23 @@ export default function App() {
     setDone([]);
   }, []);
 
-  const toggleSave = (id: number) =>
-    setSaved((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const toggleSave = (id: number) => {
+    if (saved.has(id)) {
+      setSaved((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      return;
+    }
+    setLeaving(id);
+    window.setTimeout(() => {
+      setItems((prev) => prev.filter((x) => x.id !== id));
+      setSaved((prev) => new Set(prev).add(id));
+      setLeaving(null);
+      setOpenId((cur) => (cur === id ? null : cur));
+    }, 260);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -211,7 +221,7 @@ export default function App() {
               </>
             ) : view === "components" ? (
               <ComponentsView />
-            ) : items.length === 0 && later.length === 0 && done.length === 0 ? (
+            ) : items.length === 0 && later.length === 0 && done.length === 0 && saved.size === 0 ? (
               <EmptyState
                 title="That is everything."
                 action={<Button onClick={reset}>Run it again</Button>}
