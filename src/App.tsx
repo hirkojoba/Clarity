@@ -108,6 +108,8 @@ export default function App() {
         cardRefs.current[next]?.focus();
       }
       if (e.key === "e") clearItem(visible[active].id);
+      if (e.key === "l") deferItem(visible[active]);
+      if (e.key === "s") toggleSave(visible[active].id);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -182,7 +184,7 @@ export default function App() {
               <i style={{ width: `${progress}%` }} />
             </div>
             <p className="keys">
-              <kbd>j</kbd> <kbd>k</kbd> move &nbsp; <kbd>e</kbd> done &nbsp; <kbd>r</kbd> raw / signal
+              <kbd>j</kbd> <kbd>k</kbd> move &nbsp; <kbd>e</kbd> done &nbsp; <kbd>l</kbd> later &nbsp; <kbd>s</kbd> save &nbsp; <kbd>r</kbd> raw / signal
               <br />
               <br />
               Everything here is sample data. Nothing leaves your browser.
@@ -255,6 +257,8 @@ export default function App() {
                     Four things needed you. Forty-four did not. Go make matcha :)
                   </EmptyState>
                 )}
+                {items.length > 0 && (
+                  <>
                 <div className="section-label">
                   <h2>Needs you</h2>
                   <span>{visible.length} of 48</span>
@@ -266,6 +270,8 @@ export default function App() {
                     </Chip>
                   ))}
                 </div>
+                  </>
+                )}
 
                 {open && (
                   <div className="detail">
