@@ -95,3 +95,7 @@
   @media (max-width:760px){.grid{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}
     .byline{text-align:left}.wrap{padding-top:28px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.row-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 2px;border-top:1px solid var(--line);font-size:15px}
+.row-item small{color:var(--faint);margin-left:6px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}

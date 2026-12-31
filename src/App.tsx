@@ -362,7 +362,6 @@ export default function App() {
                           {saved.has(it.id) ? "Saved" : "Save"}
                         </Button>
                         <Button
-                          variant="ghost"
                           onClick={(e) => {
                             e.stopPropagation();
                             dismissItem(it.id);
@@ -382,25 +381,19 @@ export default function App() {
                       <span>{done.length} handled by you</span>
                     </summary>
                     {done.map((it) => (
-                      <details key={it.id}>
-                        <summary>
-                          <span>
-                            <b>{it.title}</b>
-                          </span>
-                          <span>{it.time}</span>
-                        </summary>
-                        <p>
-                          {it.body}{" "}
-                          <button
-                            className="chip"
-                            onClick={() =>
-                              setDone((prev) => prev.filter((x) => x.id !== it.id))
-                            }
-                          >
-                            Dismiss
-                          </button>
-                        </p>
-                      </details>
+                      <div className="row-item" key={it.id}>
+                        <span>
+                          <b>{it.title}</b> <small>{it.time}</small>
+                        </span>
+                        <button
+                          className="chip"
+                          onClick={() =>
+                            setDone((prev) => prev.filter((x) => x.id !== it.id))
+                          }
+                        >
+                          Dismiss
+                        </button>
+                      </div>
                     ))}
                   </details>
                 )}
@@ -412,18 +405,14 @@ export default function App() {
                       <span>{later.length} waiting</span>
                     </summary>
                     {later.map((it) => (
-                      <details key={it.id}>
-                        <summary>
-                          <span>
-                            <b>{it.title}</b>
-                          </span>
-                          <span>{it.time}</span>
-                        </summary>
-                        <p>
-                          {it.body}{" "}
+                      <div className="row-item" key={it.id}>
+                        <span>
+                          <b>{it.title}</b> <small>{it.time}</small>
+                        </span>
+                        <span className="row-actions">
                           <button className="chip" onClick={() => bringBack(it)}>
                             Bring back
-                          </button>{" "}
+                          </button>
                           <button
                             className="chip"
                             onClick={() => {
@@ -432,7 +421,7 @@ export default function App() {
                             }}
                           >
                             Done
-                          </button>{" "}
+                          </button>
                           <button
                             className="chip"
                             onClick={() =>
@@ -441,8 +430,8 @@ export default function App() {
                           >
                             Dismiss
                           </button>
-                        </p>
-                      </details>
+                        </span>
+                      </div>
                     ))}
                   </details>
                 )}
@@ -456,43 +445,32 @@ export default function App() {
                     {[...saved].map((id) => {
                       const it = SIGNAL.find((x) => x.id === id);
                       if (!it) return null;
+                      const unsave = () =>
+                        setSaved((prev) => {
+                          const next = new Set(prev);
+                          next.delete(it.id);
+                          return next;
+                        });
                       return (
-                        <details key={id}>
-                          <summary>
-                            <span>
-                              <b>{it.title}</b>
-                            </span>
-                            <span>{it.source}</span>
-                          </summary>
-                          <p>
-                            {it.detail}{" "}
+                        <div className="row-item" key={id}>
+                          <span>
+                            <b>{it.title}</b> <small>{it.source}</small>
+                          </span>
+                          <span className="row-actions">
                             <button
                               className="chip"
                               onClick={() => {
-                                setSaved((prev) => {
-                                  const next = new Set(prev);
-                                  next.delete(it.id);
-                                  return next;
-                                });
+                                unsave();
                                 setDone((prev) => [...prev, it]);
                               }}
                             >
                               Done
-                            </button>{" "}
-                            <button
-                              className="chip"
-                              onClick={() =>
-                                setSaved((prev) => {
-                                  const next = new Set(prev);
-                                  next.delete(it.id);
-                                  return next;
-                                })
-                              }
-                            >
+                            </button>
+                            <button className="chip" onClick={unsave}>
                               Dismiss
                             </button>
-                          </p>
-                        </details>
+                          </span>
+                        </div>
                       );
                     })}
                   </details>
