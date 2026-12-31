@@ -116,9 +116,10 @@ export default function App() {
         setActive(next);
         cardRefs.current[next]?.focus();
       }
-      if (e.key === "e") clearItem(visible[active].id);
+      if (e.key === "d") clearItem(visible[active].id);
       if (e.key === "l") deferItem(visible[active]);
       if (e.key === "s") toggleSave(visible[active].id);
+      if (e.key === "x") dismissItem(visible[active].id);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -193,7 +194,7 @@ export default function App() {
               <i style={{ width: `${progress}%` }} />
             </div>
             <p className="keys">
-              <kbd>j</kbd> <kbd>k</kbd> move &nbsp; <kbd>e</kbd> done &nbsp; <kbd>l</kbd> later &nbsp; <kbd>s</kbd> save &nbsp; <kbd>r</kbd> raw / signal
+              <kbd>j</kbd> <kbd>k</kbd> move &nbsp; <kbd>d</kbd> done &nbsp; <kbd>l</kbd> later &nbsp; <kbd>s</kbd> save &nbsp; <kbd>x</kbd> dismiss &nbsp; <kbd>r</kbd> raw / signal
               <br />
               <br />
               Everything here is sample data. Nothing leaves your browser.
