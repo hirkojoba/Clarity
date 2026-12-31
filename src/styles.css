@@ -43,6 +43,7 @@
     font:11px ui-monospace,Menlo,monospace;color:var(--ink)}
   main{padding:22px}
   .section-label{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 14px}
+  summary.section-label{margin:0;padding:10px 2px 14px}
   .section-label h2{font-size:15px;margin:0;font-weight:650}
   .section-label span{font-size:13px;color:var(--faint)}
   .cards{display:grid;gap:12px}
