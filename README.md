@@ -16,7 +16,7 @@ and lets you flip back to the raw stream to feel the difference.
 - Done, Later today, Save, and Dismiss actions, with collapsed Done, Later today, and
   Saved sections below so the day leaves a record without crowding the screen
 - Components view: the small reusable system underneath (buttons, status tags, search and
-  filters, loading skeletons, empty state, feedback toast), all of it live in the demo
+  filters, loading skeletons, empty state), all of it live in the demo
 - Keyboard: j and k to move, d done, l later, s save, x dismiss, r raw and signal
 - Loading skeletons you can replay, reduced-motion respected, responsive down to a phone
 
@@ -30,7 +30,7 @@ and lets you flip back to the raw stream to feel the difference.
   sample data.
 - One component system. Cards, tags, buttons, chips, skeletons, and empty states are
   shared pieces, so a second product built on them would feel like the same family.
-- The last 5%. Hover lift, leaving transitions, focus rings, an honest empty state when
+- The details. Hover lift, leaving transitions, focus rings, an honest empty state when
   everything is done, and a search that admits when it has nothing to say.
 
 ## Running it

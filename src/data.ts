@@ -70,7 +70,6 @@ export const RAW: Array<[string, string]> = [
   ["Review requested on the component system", "08:41"],
   ["Newsletter: design systems weekly", "08:47"],
   ["One role fits your preferences and dealbreakers", "09:03"],
-  ["…and 27 more like the rest", "—"],
 ];
 
 export const RAW_REST: Array<[string, string]> = [

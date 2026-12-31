@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FILTERS, NOISE, RAW, RAW_REST, SIGNAL, type SignalItem } from "./data";
-import { Button, Chip, EmptyState, SkeletonCard, Tag, Toast } from "./components/ui";
+import { Button, Chip, EmptyState, SearchInput, SkeletonCard, Tag } from "./components/ui";
 
 type View = "signal" | "raw" | "components";
 
@@ -30,10 +30,12 @@ export default function App() {
       ),
     [items, filter, query],
   );
+  const safeActive = Math.min(active, Math.max(visible.length - 1, 0));
   const open = items.find((x) => x.id === openId) ?? null;
   const progress = 8 + ((SIGNAL.length - items.length) / SIGNAL.length) * 92;
 
   const clearItem = useCallback((id: number) => {
+    if (leaving !== null) return;
     setLeaving(id);
     window.setTimeout(() => {
       setItems((prev) => {
@@ -45,9 +47,10 @@ export default function App() {
       setOpenId((cur) => (cur === id ? null : cur));
       setActive((a) => Math.max(a - 1, 0));
     }, 260);
-  }, []);
+  }, [leaving]);
 
   const deferItem = useCallback((it: SignalItem) => {
+    if (leaving !== null) return;
     setLeaving(it.id);
     window.setTimeout(() => {
       setItems((prev) => prev.filter((x) => x.id !== it.id));
@@ -55,9 +58,10 @@ export default function App() {
       setLeaving(null);
       setOpenId((cur) => (cur === it.id ? null : cur));
     }, 260);
-  }, []);
+  }, [leaving]);
 
   const dismissItem = (id: number) => {
+    if (leaving !== null) return;
     setLeaving(id);
     window.setTimeout(() => {
       setItems((prev) => prev.filter((x) => x.id !== id));
@@ -81,9 +85,13 @@ export default function App() {
     setSaved(new Set());
     setLater([]);
     setDone([]);
+    setShowRest(false);
+    setLoading(false);
+    setLeaving(null);
   }, []);
 
   const toggleSave = (id: number) => {
+    if (leaving !== null) return;
     if (saved.has(id)) {
       setSaved((prev) => {
         const next = new Set(prev);
@@ -108,23 +116,23 @@ export default function App() {
       if (e.key === "r") setView((v) => (v === "signal" ? "raw" : "signal"));
       if (view !== "signal" || !visible.length) return;
       if (e.key === "j") {
-        const next = Math.min(active + 1, visible.length - 1);
+        const next = Math.min(safeActive + 1, visible.length - 1);
         setActive(next);
         cardRefs.current[next]?.focus();
       }
       if (e.key === "k") {
-        const next = Math.max(active - 1, 0);
+        const next = Math.max(safeActive - 1, 0);
         setActive(next);
         cardRefs.current[next]?.focus();
       }
-      if (e.key === "d") clearItem(visible[active].id);
-      if (e.key === "l") deferItem(visible[active]);
-      if (e.key === "s") toggleSave(visible[active].id);
-      if (e.key === "x") dismissItem(visible[active].id);
+      if (e.key === "d") clearItem(visible[safeActive].id);
+      if (e.key === "l") deferItem(visible[safeActive]);
+      if (e.key === "s") toggleSave(visible[safeActive].id);
+      if (e.key === "x") dismissItem(visible[safeActive].id);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [view, visible, active, clearItem]);
+  }, [view, visible, safeActive, clearItem]);
 
   const replay = () => {
     setLoading(true);
@@ -163,10 +171,8 @@ export default function App() {
             </button>
           </div>
           <div className="tools">
-            <input
-              className="search"
+            <SearchInput
               id="search"
-              type="search"
               placeholder="Search the stream"
               aria-label="Search the stream"
               value={query}
@@ -220,15 +226,15 @@ export default function App() {
                   <span>48 items</span>
                 </div>
                 <div className="raw">
-                  {RAW.slice(0, -1).map(([title, time]) => (
-                    <div key={title}>
+                  {RAW.map(([title, time]) => (
+                    <div key={`${title}-${time}`}>
                       <span>{title}</span>
                       <small>{time}</small>
                     </div>
                   ))}
                   {showRest &&
                     RAW_REST.map(([title, time]) => (
-                      <div key={title}>
+                      <div key={`${title}-${time}`}>
                         <span>{title}</span>
                         <small>{time}</small>
                       </div>
@@ -333,7 +339,7 @@ export default function App() {
                       ref={(el) => {
                         cardRefs.current[i] = el;
                       }}
-                      className={`card${i === active ? " active" : ""}${
+                      className={`card${i === safeActive ? " active" : ""}${
                         leaving === it.id ? " leaving" : ""
                       }`}
                       tabIndex={0}
@@ -404,14 +410,13 @@ export default function App() {
                         <span>
                           <b>{it.title}</b> <small>{it.time}</small>
                         </span>
-                        <button
-                          className="chip"
+                        <Chip
                           onClick={() =>
                             setDone((prev) => prev.filter((x) => x.id !== it.id))
                           }
                         >
                           Dismiss
-                        </button>
+                        </Chip>
                       </div>
                     ))}
                   </details>
@@ -429,26 +434,24 @@ export default function App() {
                           <b>{it.title}</b> <small>{it.time}</small>
                         </span>
                         <span className="row-actions">
-                          <button className="chip" onClick={() => bringBack(it)}>
+                          <Chip onClick={() => bringBack(it)}>
                             Bring back
-                          </button>
-                          <button
-                            className="chip"
+                          </Chip>
+                          <Chip
                             onClick={() => {
                               setLater((prev) => prev.filter((x) => x.id !== it.id));
                               setDone((prev) => [...prev, it]);
                             }}
                           >
                             Done
-                          </button>
-                          <button
-                            className="chip"
+                          </Chip>
+                          <Chip
                             onClick={() =>
                               setLater((prev) => prev.filter((x) => x.id !== it.id))
                             }
                           >
                             Dismiss
-                          </button>
+                          </Chip>
                         </span>
                       </div>
                     ))}
@@ -476,18 +479,17 @@ export default function App() {
                             <b>{it.title}</b> <small>{it.source}</small>
                           </span>
                           <span className="row-actions">
-                            <button
-                              className="chip"
+                            <Chip
                               onClick={() => {
                                 unsave();
                                 setDone((prev) => [...prev, it]);
                               }}
                             >
                               Done
-                            </button>
-                            <button className="chip" onClick={unsave}>
+                            </Chip>
+                            <Chip onClick={unsave}>
                               Dismiss
-                            </button>
+                            </Chip>
                           </span>
                         </div>
                       );
@@ -520,8 +522,9 @@ export default function App() {
 
       <footer>
         <span>
-          Why this exists: dense streams should feel fast, clear, and quiet. Spacing,
-          motion, loading states, and honest empty states included.
+          Why this exists: a busy stream should still feel fast, clear, and quiet. The
+          small details are what make that happen, from how things are spaced and how
+          they move, to what you see while things load and when there's nothing left.
         </span>
         <span>
           <a href="https://hirko-joba-s-portfolio-production.up.railway.app/">Portfolio</a>
@@ -542,8 +545,8 @@ function ComponentsView() {
       </div>
       <p style={{ color: "var(--muted)", fontSize: 14.5, margin: "0 2px 16px" }}>
         Everything on the Signal screen is built from these pieces, so a second product
-        would feel like the same family on day one. No specimens for show: each one is
-        live in the demo.
+        built with them would feel familiar right away. Nothing here is just for display,
+        either. Every piece is actually used in the demo.
       </p>
       <div className="comp-grid">
         <div className="comp">
@@ -551,7 +554,6 @@ function ComponentsView() {
           <div className="row">
             <Button variant="primary">Primary</Button>
             <Button>Secondary</Button>
-            <Button variant="ghost">Ghost</Button>
           </div>
         </div>
         <div className="comp">
@@ -565,7 +567,7 @@ function ComponentsView() {
         <div className="comp">
           <h3>Search and filters</h3>
           <div className="row">
-            <input className="search" placeholder="Search the stream" aria-label="Search example" />
+            <SearchInput placeholder="Search the stream" aria-label="Search example" />
             <Chip pressed>All</Chip>
             <Chip>Email</Chip>
           </div>
@@ -581,10 +583,6 @@ function ComponentsView() {
             <br />
             Four things needed you. Forty-four did not.
           </p>
-        </div>
-        <div className="comp">
-          <h3>Feedback</h3>
-          <Toast>Saved for later</Toast>
         </div>
       </div>
     </>

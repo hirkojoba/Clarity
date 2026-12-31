@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 
 /** The small shared component system Clarity is built from.
  *  Every piece here is live in the demo, so a second product
@@ -8,14 +8,12 @@ export function Button({
   variant = "secondary",
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary";
 }) {
   const style =
     variant === "primary"
       ? { background: "var(--accent)", borderColor: "var(--accent)", color: "#fff" }
-      : variant === "ghost"
-        ? { borderColor: "transparent" }
-        : undefined;
+: undefined;
   return <button className="btn" style={style} {...props} />;
 }
 
@@ -73,6 +71,7 @@ export function EmptyState({
   );
 }
 
-export function Toast({ children }: { children: ReactNode }) {
-  return <span className="toast">{children}</span>;
+
+export function SearchInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  return <input className="search" type="search" {...props} />;
 }
