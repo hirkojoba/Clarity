@@ -561,7 +561,6 @@ function ComponentsView() {
           <div className="row">
             <Tag warm>Needs a reply</Tag>
             <Tag>Today</Tag>
-            <Tag>Saved</Tag>
           </div>
         </div>
         <div className="comp">
